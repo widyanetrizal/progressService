@@ -1,0 +1,29 @@
+# version: "3"
+services:
+  progress-service:
+    build: .
+    container_name: progress-service
+    ports:
+      - "4003:4003"
+    environment:
+      - DB_HOST=progress-db
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=progress_db
+      - RABBITMQ_HOST=amqp://guest:guest@54.243.177.83:5672 # IP EC2 RabbitMQ
+      # - API_BASE: https://microtasker.my.id
+    depends_on:
+      - progress-db
+
+  progress-db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD=root
+      MYSQL_DATABASE=progress_db
+      # MYSQL_USER=user
+      # MYSQL_PASSWORD=secret
+    volumes:
+      - progress-data:/var/lib/mysql
+
+volumes:
+  progress-data:
